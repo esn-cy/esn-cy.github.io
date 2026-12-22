@@ -6,9 +6,3 @@ site_author = "ESN Cyprus"
 copyright = "Copyright &copy; 2026 ESN Cyprus"
 repo_url = "https://github.com/esn-cy/omnia-docs"
 repo_name = "esn-cy/omnia-docs"
-
-[project.theme]
-features = [
-    "navigation.top",
-    "content.code.copy",
-]
