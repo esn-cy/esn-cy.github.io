@@ -1,0 +1,20 @@
+name: Deploy Documentation Hub
+
+on:
+  push:
+    branches: [ master ]
+  schedule:
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    uses: esn-cy/omnia-docs/.github/workflows/docs-deploy.yml@master
+    with:
+      generate_hub: true
+      hub_domain: docs.esncy.org

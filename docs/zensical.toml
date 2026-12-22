@@ -1,0 +1,14 @@
+[project]
+site_url = "https://docs.esncy.org/"
+site_name = "Omnia Docs"
+site_description = "Documentation hub for ESN Cyprus projects."
+site_author = "ESN Cyprus"
+copyright = "Copyright &copy; 2026 ESN Cyprus"
+repo_url = "https://github.com/esn-cy/omnia-docs"
+repo_name = "esn-cy/omnia-docs"
+
+[project.theme]
+features = [
+    "navigation.top",
+    "content.code.copy",
+]

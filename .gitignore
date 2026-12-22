@@ -1,0 +1,6 @@
+.idea/
+docs/.wiki/
+docs/.cache/
+docs/.zensical.build.toml
+docs/docs/
+docs/site/
