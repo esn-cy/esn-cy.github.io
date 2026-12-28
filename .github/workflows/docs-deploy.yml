@@ -12,9 +12,30 @@ permissions:
   pages: write
   id-token: write
 
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
-    uses: esn-cy/omnia-docs/.github/workflows/docs-deploy.yml@master
-    with:
-      generate_hub: true
-      hub_domain: docs.esncy.org
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.docs.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Generate documentation hub
+        uses: esn-cy/omnia-docs/hub@v1
+        with:
+          domain: docs.esncy.org
+
+      - name: Build and deploy documentation
+        id: docs
+        uses: esn-cy/omnia-docs@v1
+        with:
+          clone_wiki: false
+          deploy: true
